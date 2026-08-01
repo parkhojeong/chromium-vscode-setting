@@ -49,6 +49,11 @@
     "**/out*/**": true,
     "**/third_party/**": true
   },
+  // clangd
+  "clangd.path": "${workspaceFolder}/third_party/llvm-build/Release+Asserts/bin/clangd",
+  "clangd.arguments": [
+    "--header-insertion=never"
+  ],
   // C++ clang format settings. |workspaceFolder| is assumed to be Chromium's
   // src/ directory.
   "C_Cpp.clang_format_path": "${workspaceFolder}/third_party/depot_tools/clang-format",
