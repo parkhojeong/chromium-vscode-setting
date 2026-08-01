@@ -2,33 +2,22 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Chrome Debug",
+      "name": "Chrome Default",
       "type": "cppdbg", // "cppdbg" for GDB/LLDB, "cppvsdbg" for Windows Visual Studio debugger
       "request": "launch",
-      "targetArchitecture": "x64",
-      "program": "${workspaceFolder}/out/Debug/chrome",
+      //"targetArchitecture": "x64",
+      "targetArchitecture": "arm64",
+      // "program": "${workspaceFolder}/out/Debug/chrome",
+      "program": "${config:chrome.outputDir}/Chromium.app/Contents/MacOS/Chromium",
+      //"program": "${workspaceFolder}/out/Default/Chromium.app/Contents/MacOS/Chromium",
       "args": [], // Optional command line args
-      "preLaunchTask": "8-build_chrome_debug",
+      //"preLaunchTask": "8-build_chrome_debug",
+      "preLaunchTask": "1-build_chrome",
       "stopAtEntry": false,
-      "cwd": "${workspaceFolder}/out/Debug/",
+      //"cwd": "${workspaceFolder}/out/Default/",
+      "cwd": "${config:chrome.outputDir}",
       "environment": [],
       "externalConsole": true,
-      "linux": {
-        "setupCommands": [
-          {
-            "description": "Enable pretty printing for gdb",
-            "text": "-enable-pretty-printing"
-          },
-          {
-            "description": "Load Chromium gdb configuration",
-            "text": "-interpreter-exec console \"source -v ${workspaceFolder}/tools/gdb/gdbinit\""
-          },
-          {
-            "description": "Load Blink gdb configuration",
-            "text": "-interpreter-exec console \"python import sys; sys.path.insert(0, '${workspaceFolder}/third_party/blink/tools/gdb'); import blink\""
-          }
-        ]
-      },
       "osx": {
         "MIMode": "lldb",
         "setupCommands": [
@@ -43,7 +32,8 @@
       "name": "Chrome Release",
       "type": "cppdbg", // "cppdbg" for GDB/LLDB, "cppvsdbg" for Windows Visual Studio debugger
       "request": "launch",
-      "targetArchitecture": "x64",
+      //"targetArchitecture": "x64",
+      "targetArchitecture": "arm64",
       "program": "${workspaceFolder}/out/Release/chrome",
       "args": [], // Optional command line args
       "preLaunchTask": "9-build_chrome_release",
